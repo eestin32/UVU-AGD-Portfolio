@@ -1,0 +1,1 @@
+when revealing a tile, for every blank neighbor, ^ reveal ALL of that neighbor's neighbors, and if any of those neighbors are blank, go back to ^

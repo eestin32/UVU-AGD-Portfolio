@@ -15,6 +15,9 @@ MonoBehaviour:
   obstaclePrefabs:
   - {fileID: 1529527902529171753, guid: a956023bcecbbce47afc8dfab1410790, type: 3}
   - {fileID: 186248104608284874, guid: dc11ecf13a317b840b21ddcd7f46ea5b, type: 3}
+  treePrefabs: []
+  rockPrefabs: []
+  grassPrefabs: []
   obstacleDensity: 1
   obstacleSpeed: 1
   skyColor1: {r: 0.20784314, g: 0.654902, b: 1, a: 1}

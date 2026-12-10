@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private AudioSource windAudioSource, hitAudioSource;
     [SerializeField] private AudioClip windSound, hitSound;
     private Vector3 defaultPosition;
+    private Quaternion defaultRotation;
     private void Awake()
     {
         camera = Camera.main;
@@ -38,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
         minY = transform.position.y - maxDeviation;
 
         defaultPosition = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        defaultRotation = transform.rotation;
     }
 
     IEnumerator HandleMovement()
@@ -124,7 +126,7 @@ public class PlayerMovement : MonoBehaviour
     {
         StopAllCoroutines();
         transform.position = defaultPosition;
-        transform.rotation = Quaternion.identity;
+        transform.rotation = defaultRotation;
         renderer.enabled = true;
         collider.enabled = true;
     }

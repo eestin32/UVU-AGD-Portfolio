@@ -43,27 +43,32 @@ public class EnvironmentCycler : MonoBehaviour
     {
         float timeElapsed = 0f;
         float duration = 3f;
+        Color topColor = gameEnvironments.current.skyColor1.linear;
+        Color bottomColor = gameEnvironments.current.skyColor2.linear;
         while (timeElapsed < duration)
         {
             timeElapsed += Time.deltaTime;
             float t = timeElapsed / duration;
-            Shader.SetGlobalColor("_TopColor", Color.Lerp(Shader.GetGlobalColor("_TopColor"), gameEnvironments.current.skyColor1.linear, t));
-            Shader.SetGlobalColor("_BottomColor", Color.Lerp(Shader.GetGlobalColor("_BottomColor"), gameEnvironments.current.skyColor2.linear, t));
-            RenderSettings.ambientSkyColor = Color.Lerp(RenderSettings.ambientSkyColor, gameEnvironments.current.skyColor1, t);
-            RenderSettings.ambientEquatorColor = Color.Lerp(RenderSettings.ambientEquatorColor, gameEnvironments.current.skyColor2, t);
-            RenderSettings.ambientGroundColor = Color.Lerp(RenderSettings.ambientGroundColor, gameEnvironments.current.terrainColor, t);
+            Shader.SetGlobalColor("_TopColor", Color.Lerp(Shader.GetGlobalColor("_TopColor"), topColor, t));
+            Shader.SetGlobalColor("_BottomColor", Color.Lerp(Shader.GetGlobalColor("_BottomColor"), bottomColor, t));
+            RenderSettings.ambientSkyColor = Color.Lerp(RenderSettings.ambientSkyColor, topColor, t);
+            RenderSettings.ambientEquatorColor = Color.Lerp(RenderSettings.ambientEquatorColor, bottomColor, t);
+            RenderSettings.ambientGroundColor = Color.Lerp(RenderSettings.ambientGroundColor, gameEnvironments.current.terrainColor.linear, t);
             yield return null;
         }
         setVariablesInstant();
     }
     private void setVariablesInstant()
     {
-        Shader.SetGlobalColor("_TopColor", gameEnvironments.current.skyColor1.linear);
-        Shader.SetGlobalColor("_BottomColor", gameEnvironments.current.skyColor2.linear);
+        Color topColor = gameEnvironments.current.skyColor1.linear;
+        Color bottomColor = gameEnvironments.current.skyColor2.linear;
 
-        RenderSettings.ambientSkyColor = gameEnvironments.current.skyColor1;
-        RenderSettings.ambientEquatorColor = gameEnvironments.current.skyColor2;
-        RenderSettings.ambientGroundColor = gameEnvironments.current.terrainColor;
+        Shader.SetGlobalColor("_TopColor", topColor);
+        Shader.SetGlobalColor("_BottomColor", bottomColor);
+
+        RenderSettings.ambientSkyColor = topColor;
+        RenderSettings.ambientEquatorColor = bottomColor;
+        RenderSettings.ambientGroundColor = gameEnvironments.current.terrainColor.linear;
     }
     IEnumerator EnvironmentCycle()
     {
